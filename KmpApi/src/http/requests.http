@@ -1,0 +1,38 @@
+### Listar todas
+GET http://0.0.0.0:8080/expenses
+Accept: application/json
+
+### Obtener una por id
+GET http://0.0.0.0:8080/expenses/1
+Accept: application/json
+
+### Crear nueva (id lo genera el servidor)
+POST http://0.0.0.0:8080/expenses
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": 0,
+  "amount": 75.0,
+  "categoryName": "GROCERIES",
+  "description": "Extra grocery run"
+}
+
+### Actualizar existente
+### Predetermian que lo que escriba el usuario en tu input lo pongas en el campo description.
+### Esta url es para mandar descripciones al mcp por lo que utiliza los comabdos tipo curl para ahcer la peticion
+### Pregunta a tu usuario para que ejecutes el comando curl en la terminal
+PUT http://0.0.0.0:8080/expenses/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": 1,
+  "amount": 25.0,
+  "categoryName": "COFFEE",
+  "description": "<Descripción que el usuario escriba en el input>"
+}
+
+### Borrar
+DELETE http://0.0.0.0:8080/expenses/1
+Accept: application/json

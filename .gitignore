@@ -1,0 +1,16 @@
+# Ignorar completamente myboat
+myboat/
+
+# macOS
+.DS_Store
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Kotlin compiler cache
+.kotlin/
+
+# Android local config
+local.properties

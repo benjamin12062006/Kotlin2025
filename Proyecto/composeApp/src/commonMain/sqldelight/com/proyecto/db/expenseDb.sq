@@ -1,0 +1,50 @@
+CREATE TABLE ExpenseEntity (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    amount REAL NOT NULL,
+    categoryName TEXT NOT NULL,
+    description TEXT NOT NULL
+);
+
+-- INSERT INTO  ExpenseEntity (amount, categoryName, description)
+--     VALUES (50.0, 'GROCERIES', 'Weekly grocery shopping'),
+--            (20.0, 'PARTY', 'Birthday party supplies'),
+--            (15.0, 'SNACKS', 'Snacks for movie night'),
+--            (5.0, 'COFFEE', 'Morning coffee'),
+--            (100.0, 'CAR', 'Car maintenance'),
+--            (200.0, 'HOUSE', 'Home repairs'),
+--            (30.0, 'OTHER', 'Miscellaneous expenses');
+
+
+
+
+insert:
+INSERT INTO ExpenseEntity (amount, categoryName, description)
+    VALUES (? , ?, ?);
+
+insertWithId:
+INSERT OR REPLACE INTO ExpenseEntity (id, amount, categoryName, description)
+    VALUES (?, ?, ?, ?);
+
+update:
+UPDATE ExpenseEntity
+SET amount = ?,
+    categoryName = ?,
+    description = ?
+WHERE id = ?;
+
+
+selectAll:
+SELECT  *
+FROM ExpenseEntity;
+
+categoryName:
+SELECT "GROCERIES" AS categoryName
+UNION ALL SELECT "PARTY"
+UNION ALL SELECT "SNACKS"
+UNION ALL SELECT "COFFEE"
+UNION ALL SELECT "CAR"
+UNION ALL SELECT "HOUSE"
+UNION ALL SELECT "OTHER";
+delete:
+DELETE FROM ExpenseEntity
+WHERE id = ?;
